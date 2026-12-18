@@ -6,7 +6,7 @@ skinparam sequenceMessageAlign center
 skinparam maxMessageSize 160
 skinparam BoxPadding 10
 
-title Hydrogen Digital Services
+title H2Go Digital Services
 
 box "Hydrogen Producing Plants" #f2f7ac
   participant "decision" as decision
@@ -19,18 +19,8 @@ box "Hydrogen as a Service (HaaS) Company" #E8F0FE
   participant "ServiceGW" as sgw
 end box
 
-box "Stations" #e8feef
-  box "HRS (Fixed)" #f3d6f7
-    participant "HRSGW" as hrsgw
-  end box
-
-  box "MHRS (Mobile)" #95cacc
-    participant "MHRSGW" as mhrsgw
-  end box
-end box
-
 == Bottom-Up: Hydrogen Production Request and Delivery ==
-sgw -> prodgw : Get Hydrogen Request
+sgw -> prodgw : Request for Hydrogen
 prodgw -> decision :  Get Hydrogen Request
 decision -> decision: Compute Prod + Delivery Strategy
 decision -> prod: Inform Prod strategy

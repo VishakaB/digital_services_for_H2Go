@@ -6,11 +6,7 @@ skinparam sequenceMessageAlign center
 skinparam maxMessageSize 160
 skinparam BoxPadding 10
 
-title Hydrogen Digital Services
-
-box "Hydrogen Producing Plants" #f2f7ac
-  participant "ProdGW" as prodgw
-end box
+title H2Go Digital Services
 
 box "Hydrogen as a Service (HaaS) Company" #E8F0FE
   participant "ServiceGW" as sgw
@@ -33,5 +29,4 @@ sapp -> sdata: request data (booked and causal client usage)
 sapp -> sapp: decide hydrogen required per each station
 sapp -> sdata: save data, decisions
 sapp -> sgw: forward the hydrogen request
-sgw -> prodgw: forward the hydrogen request
 @enduml
