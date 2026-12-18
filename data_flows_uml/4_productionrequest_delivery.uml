@@ -1,0 +1,39 @@
+@startuml avp_digital_twin_sequence
+!pragma teoz true
+!theme plain
+
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 160
+skinparam BoxPadding 10
+
+title Hydrogen Digital Services
+
+box "Hydrogen Producing Plants" #f2f7ac
+  participant "decision" as decision
+  participant "prod" as prod
+  participant "delivery" as delivery
+  participant "ProdGW" as prodgw
+end box
+
+box "Hydrogen as a Service (HaaS) Company" #E8F0FE
+  participant "ServiceGW" as sgw
+end box
+
+box "Stations" #e8feef
+  box "HRS (Fixed)" #f3d6f7
+    participant "HRSGW" as hrsgw
+  end box
+
+  box "MHRS (Mobile)" #95cacc
+    participant "MHRSGW" as mhrsgw
+  end box
+end box
+
+== Bottom-Up: Hydrogen Production Request and Delivery ==
+sgw -> prodgw : Get Hydrogen Request
+prodgw -> decision :  Get Hydrogen Request
+decision -> decision: Compute Prod + Delivery Strategy
+decision -> prod: Inform Prod strategy
+prod -> prod: Hydrogen Production
+prod -> decision: Generation complete
+@enduml

@@ -1,0 +1,31 @@
+@startuml avp_digital_twin_sequence
+!pragma teoz true
+!theme plain
+
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 160
+skinparam BoxPadding 10
+
+title Hydrogen Digital Services
+
+box "Hydrogen as a Service (HaaS) Company" #E8F0FE
+  participant "ServiceGW" as sgw
+end box
+
+box "Stations" #e8feef
+  box "MHRS (Mobile)" #95cacc
+    participant "MHRSGW" as mhrsgw
+    participant "mdata" as mdata
+    participant "mapp" as mapp
+  end box
+end box
+
+== Top-Down: Hydrogen Delivery (MHRS) ==
+sgw -> mhrsgw: Hydrogen Arrival 
+mhrsgw -> mapp : Hydrogen Arrival 
+mapp -> mdata: Request requirements of upcoming clients
+mapp -> mapp : Store and prepare for fuelling
+
+== Bottom-Up: Demand prediction ==
+
+@enduml

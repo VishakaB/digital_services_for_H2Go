@@ -1,0 +1,55 @@
+@startuml avp_digital_twin_sequence
+!pragma teoz true
+!theme plain
+
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 160
+skinparam BoxPadding 10
+
+title Hydrogen Digital Services
+
+box "Hydrogen Producing Plants" #f2f7ac
+  participant "decision" as decision
+  participant "prod" as prod
+  participant "delivery" as delivery
+  participant "ProdGW" as prodgw
+end box
+
+box "Hydrogen as a Service (HaaS) Company" #E8F0FE
+  participant "ServiceGW" as sgw
+  participant "DecisionLogicApp" as dlg
+  participant "ServiceData" as sdata
+end box
+
+box "Stations" #e8feef
+  box "HRS (Fixed)" #f3d6f7
+    participant "HRSGW" as hrsgw
+    participant "fdata" as fdata
+    participant "fapp" as fapp
+  end box
+
+  box "MHRS (Mobile)" #95cacc
+    participant "MHRSGW" as mhrsgw
+    participant "mdata" as mdata
+    participant "mapp" as mapp
+  end box
+end box
+
+== Bottom-Up: Hydrogen Demand Prediction ==
+sgw -> hrsgw: Get Hydrogen Status Report  
+sgw -> mhrsgw: Get Hydrogen Status Report  
+hrsgw -> sgw: Inform Casual arrival, consumption rate
+mhrsgw -> sgw: Inform Casual arrival, consumption rate
+prodgw -> decision :  Get Hydrogen Request
+decision -> decision: Compte Prod + Delivery Strategy
+decision -> prod: Follow Prod strategy
+prod -> prod: Generate Hydrogen
+prod -> decision: Generation complete
+decision -> delivery: Follow delivery strategy
+delivery -> sgw: Inform Hydrogen delivery
+delivery -> hrsgw: Hydrogen delivery
+delivery -> mhrsgw: Hydrogen delivery
+
+@enduml
+
+

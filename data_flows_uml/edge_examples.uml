@@ -1,0 +1,46 @@
+@startuml avp_digital_twin_sequence5
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 220
+skinparam BoxPadding 10
+skinparam shadowing false
+
+box "Private Cloud" #B0E3E6
+  participant "Deployed App\n(Decision Making)" as CDM
+end box
+
+box "Edge (Active Serving Cell)" #E6FFCC
+  participant "API GW /\nService Directory" as EGW
+  participant "App Data" as EAD
+  participant "Deployed App\n(Decision Making)" as EDM
+end box
+
+box "Edge (Neighboring Cell)"
+  participant "API GW /\nService Directory" as E2GW
+  participant "App Data" as E2AD
+  participant "Deployed App\n(Decision Making)" as E2DM
+end box
+
+box "Vehicle" #E1D5E7
+  participant "API GW" as VGW
+end box
+
+== Cross-Cell Context Migration (Broadcast to Neighboring Edge Servers) ==
+loop for each neighboring edge server
+  EDM -> E2GW : Migrate client context content\n(App Data + DM app)
+  E2GW -> E2DM: Forward client context content
+  E2DM -> E2AD : Store Migrated Data
+end
+
+== Handover Event (Client Enters / Deviates Into New Cell) ==
+VGW -> E2GW : Reconnect\n(new cell entered, or route deviation)
+E2DM -> E2DM : Use migrated \ncontext
+opt refreshed baseline needed
+  E2DM -> CDM : Request alerts / guidance
+  CDM -> E2DM : Return relevant alerts / guidance
+end
+E2DM -> E2GW : Forward region-specific \nalerts / guidance
+E2GW -> VGW : Deliver alerts & guidance
+@enduml
+
+
+

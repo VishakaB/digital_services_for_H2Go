@@ -1,0 +1,56 @@
+@startuml avp_digital_twin_sequence
+!pragma teoz true
+!theme plain
+
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 160
+skinparam BoxPadding 10
+
+title Hydrogen Digital Services
+
+
+
+  box "Hydrogen Producing Plants" #f2f7ac
+    participant "ProdGW" as prodGW
+    participant "production" as prod
+    participant "delivery" as delivery
+  end box
+
+  box "Stations" #e8feef
+    box "HRS (Fixed)" #f3d6f7
+      participant "HRSGW" as HRSGW
+      participant "fdata" as fdata
+      participant "fapp" as fapp
+    end box
+
+    box "MHRS (Mobile)" #95cacc
+      participant "MHRSGW" as MHRSGW
+      participant "mdata" as mdata
+      participant "mapp" as mapp
+    end box
+  end box
+
+box "Hydrogen as a Service (HaaS) Company" #E8F0FE
+
+
+end box
+
+box "Logistic Company" #f5c88d
+  participant "LGW" as logisticgw
+  participant "trucks" as TC
+end box
+
+== Bottom-Up: Fuel Booking ==
+
+logisticgw -> GW : Client Request (Sync)
+EGW -> CGW : Client Request (Sync)
+CGW -> CGW : Authenticate & authorize client
+CGW -> CDM : Client Request (GPS location, route, direction)
+CDM -> CDT : Client Request (GPS location, route, direction)
+CDT -> CDM : Client Region specific real time data, processes
+CDM -> CAI : Client Request (GPS location, route, direction)
+CDT -> CDM : DT payload via lightweight metrics
+
+@enduml
+
+

@@ -1,0 +1,37 @@
+@startuml avp_digital_twin_sequence
+!pragma teoz true
+!theme plain
+
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 160
+skinparam BoxPadding 10
+
+title Hydrogen Digital Services
+
+box "Hydrogen Producing Plants" #f2f7ac
+  participant "ProdGW" as prodgw
+end box
+
+box "Hydrogen as a Service (HaaS) Company" #E8F0FE
+  participant "ServiceGW" as sgw
+  participant "sapp" as sapp
+  participant "ServiceData" as sdata
+end box
+
+box "Stations" #e8feef
+  box "MHRS (Mobile)" #95cacc
+    participant "MHRSGW" as mhrsgw
+  end box
+end box
+
+== Bottom-Up: Hydrogen Demand prediction ==
+
+sgw -> mhrsgw: request Hydrogen update
+mhrsgw -> sgw: update casual client arrival rate, remaining hydrogen
+sgw -> sapp: forward updates
+sapp -> sdata: request data (booked and causal client usage)
+sapp -> sapp: decide hydrogen required per each station
+sapp -> sdata: save data, decisions
+sapp -> sgw: forward the hydrogen request
+sgw -> prodgw: forward the hydrogen request
+@enduml

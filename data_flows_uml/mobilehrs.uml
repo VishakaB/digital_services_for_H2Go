@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam dpi 300
+skinparam nodesep 20
+skinparam ranksep 30
+skinparam usecase {
+  BackgroundColor #F0F0F0
+  BorderColor #333333
+  FontSize 14
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontSize 14
+}
+skinparam arrow {
+  FontSize 12
+}
+skinparam rectangle {
+  FontSize 15
+  FontStyle bold
+}
+
+actor "Mobi-Hyd-IS\nPlatform" as System
+actor "Maintenance Crew" as Maintenance
+
+System -[hidden]down-> Maintenance
+
+rectangle "Mobile HRS" {
+  usecase "Receive Refuelling\nRequest" as UC1
+  usecase "Confirm\nRefuelling" as UC2
+  usecase "Reject\nRefuelling Request" as UC3
+  usecase "Relocate to\nNew Position" as UC4
+  usecase "Return to\nSupply Location" as UC5
+  usecase "Undergo\nMaintenance" as UC6
+}
+
+System -right-> UC1
+UC2 -left-> System
+UC3 -left-> System
+
+System -left-> UC4
+System -left-> UC5
+
+Maintenance -left-> UC6
+
+UC1 ..> UC2 : <<extend>>
+UC1 ..> UC3 : <<extend>>
+
+@enduml
